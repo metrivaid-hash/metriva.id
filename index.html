@@ -461,17 +461,36 @@
               </div>
 
               <!-- SLOT GAMBAR BUKTI 2: 6 BULAN HASILKAN 200 JUTA (Klik untuk memperbesar) -->
-              <div onclick="openProofModal('img-proof-ads', 'Bukti Dashboard Performa: 6 Bulan Menghasilkan Omzet Rp 200 Juta')"
-                   class="group relative rounded-2xl overflow-hidden border border-slate-200 bg-white cursor-zoom-in shadow-xs">
-                <img id="img-proof-ads"
-                     src="https://placehold.co/800x460/0F1E2E/F6EEDB?text=Upload+Screenshot+Bukti+6+Bulan+200+Juta+Di+Sini"
-                     onerror="this.src='https://placehold.co/800x460/0F1E2E/F6EEDB?text=Bukti+6+Bulan+200+Juta'"
-                     alt="Bukti 6 Bulan Hasilkan 200 Juta dari Meta Ads dan Funnel"
-                     class="w-full h-52 sm:h-56 object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div class="absolute inset-0 bg-metriva-navy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                  <span class="px-4 py-2 rounded-full bg-white text-metriva-navy text-xs font-bold shadow-md">
-                    🔍 Klik untuk Perbesar Bukti 200 Juta
+              <div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-xs group">
+                <div onclick="openProofModal('img-proof-ads', 'Bukti Dashboard Performa (Slide ' + (adsSlideIndex + 1) + ' dari ' + METRIVA_CONFIG.mentorAds.proofImages.length + ')')"
+                     class="cursor-zoom-in relative">
+                  <img id="img-proof-ads"
+                       src="bukti-ads-1.jpg"
+                       onerror="this.src='https://placehold.co/800x460/0F1E2E/F6EEDB?text=Bukti+Slide+1'"
+                       alt="Bukti 6 Bulan Hasilkan 200 Juta"
+                       class="w-full h-52 sm:h-56 object-cover transition-all duration-300" />
+
+                  <span id="ads-slide-counter"
+                        class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-metriva-navy/80 text-white text-[11px] font-bold backdrop-blur-xs">
+                    1 / 8
                   </span>
+
+                  <div class="absolute bottom-2 left-3 px-2.5 py-1 rounded-full bg-white/90 text-metriva-navy text-[10px] font-bold shadow-xs">
+                    🔍 Klik gambar untuk perbesar
+                  </div>
+                </div>
+
+                <button type="button" onclick="prevAdsSlide(event)" aria-label="Gambar sebelumnya"
+                        class="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-metriva-navy font-extrabold shadow-md flex items-center justify-center cursor-pointer transition-transform active:scale-95">
+                  ‹
+                </button>
+
+                <button type="button" onclick="nextAdsSlide(event)" aria-label="Gambar berikutnya"
+                        class="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-metriva-navy font-extrabold shadow-md flex items-center justify-center cursor-pointer transition-transform active:scale-95">
+                  ›
+                </button>
+
+                <div id="ads-slide-dots" class="flex items-center justify-center gap-1.5 py-2.5 bg-white border-t border-slate-100">
                 </div>
               </div>
             </div>
@@ -1002,11 +1021,20 @@
         proofImageUrl: "https://placehold.co/800x460/FAF9F6/0F1E2E?text=Upload+Screenshot+Laporan+Laba+Rugi+%26+HPP+Di+Sini"
       },
 
-      // 3. Pengaturan Mentor 2 (Meta Ads) & Foto Bukti 6 Bulan Hasilkan 200 Juta
+      // 3. Pengaturan Mentor 2 (Meta Ads) & 8 Foto Bukti 6 Bulan Hasilkan 200 Juta
       mentorAds: {
         name: "Dimas Mahendra",
         photoUrl: "https://placehold.co/300x300/0F1E2E/C59B47?text=Foto+Mentor+Meta+Ads",
-        proofImageUrl: "https://placehold.co/800x460/0F1E2E/F6EEDB?text=Upload+Screenshot+Bukti+6+Bulan+200+Juta+Di+Sini"
+        proofImages: [
+          "bukti-ads-1.jpg",
+          "bukti-ads-2.jpg",
+          "bukti-ads-3.jpg",
+          "bukti-ads-4.jpg",
+          "bukti-ads-5.jpg",
+          "bukti-ads-6.jpg",
+          "bukti-ads-7.jpg",
+          "bukti-ads-8.jpg"
+        ]
       },
 
       // 4. Daftar Notifikasi Sales Popup (Muncul otomatis setiap 5 detik sekali)
@@ -1030,8 +1058,54 @@
 
       document.getElementById("name-mentor-ads").textContent = METRIVA_CONFIG.mentorAds.name;
       document.getElementById("img-mentor-ads").src = METRIVA_CONFIG.mentorAds.photoUrl;
-      document.getElementById("img-proof-ads").src = METRIVA_CONFIG.mentorAds.proofImageUrl;
     });
+
+    // =====================================================================
+    // LOGIKA SLIDER 8 GAMBAR BUKTI MENTOR 02 (META ADS)
+    // =====================================================================
+    let adsSlideIndex = 0;
+
+    function renderAdsSlider() {
+      const images = METRIVA_CONFIG.mentorAds.proofImages;
+      if (!images || images.length === 0) return;
+
+      const imgEl = document.getElementById("img-proof-ads");
+      const counterEl = document.getElementById("ads-slide-counter");
+      const dotsContainer = document.getElementById("ads-slide-dots");
+
+      imgEl.src = images[adsSlideIndex];
+      counterEl.textContent = `${adsSlideIndex + 1} / ${images.length}`;
+
+      dotsContainer.innerHTML = images
+        .map((_, idx) => `
+          <button type="button" onclick="goToAdsSlide(${idx})" aria-label="Slide ${idx + 1}"
+                  class="h-2 rounded-full transition-all cursor-pointer ${
+                    idx === adsSlideIndex ? "w-5 bg-metriva-emerald" : "w-2 bg-slate-300 hover:bg-slate-400"
+                  }"></button>
+        `)
+        .join("");
+    }
+
+    function nextAdsSlide(e) {
+      if (e) e.stopPropagation();
+      const total = METRIVA_CONFIG.mentorAds.proofImages.length;
+      adsSlideIndex = (adsSlideIndex + 1) % total;
+      renderAdsSlider();
+    }
+
+    function prevAdsSlide(e) {
+      if (e) e.stopPropagation();
+      const total = METRIVA_CONFIG.mentorAds.proofImages.length;
+      adsSlideIndex = (adsSlideIndex - 1 + total) % total;
+      renderAdsSlider();
+    }
+
+    function goToAdsSlide(index) {
+      adsSlideIndex = index;
+      renderAdsSlider();
+    }
+
+    document.addEventListener("DOMContentLoaded", renderAdsSlider);
 
     // Fungsi Klik Tombol WhatsApp (+ memicu Meta Pixel 'Contact' jika Pixel sudah dipasang)
     function openWhatsApp(customMessage) {
