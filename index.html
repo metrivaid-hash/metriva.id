@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>METRIVA — Business & Growth Consulting | Tumbuh dengan Arah</title>
+  <meta name="description" content="METRIVA membantu pelaku UMKM membangun fondasi keuangan yang sehat, menghitung HPP, laporan laba rugi, serta strategi Meta Ads dan pemasaran terukur." />
+
+  <!-- =====================================================================
+       PANDUAN TEMPAT PASANG META PIXEL (FACEBOOK PIXEL)
+       Tempelkan kode Meta Pixel Base Code Anda di bawah komentar ini
+       sebelum tag penutup </head>.
+       ===================================================================== -->
+  <!-- <script> ... Paste Meta Pixel Code di sini ... </script> -->
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            metriva: {
+              ivory: '#F8FAFC',
+              cream: '#111827',
+              navy: '#030817',
+              emerald: '#7C5CFF',
+              emeraldLight: '#6D4AFF',
+              emeraldSoft: '#17132D',
+              gold: '#A78BFA',
+              goldLight: '#21183D',
+            }
+          },
+          boxShadow: {
+            'luxury': '0 20px 50px -12px rgba(124, 92, 255, 0.18)',
+            'gold-glow': '0 12px 32px -6px rgba(124, 92, 255, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- =====================================================================
+       LIBRARY ANIMASI: LENIS (Smooth Scroll), GSAP + ScrollTrigger, & MOTION
+       ===================================================================== -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+
+  <style>
+    html {
+      scroll-behavior: auto; /* Dikelola oleh Lenis agar super smooth */
+    }
+
+    body {
+      background-color: #030817;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    /* Styling khusus untuk animasi kata GSAP */
+    .word-wrap {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      padding-bottom: 0.08em;
+      margin-bottom: -0.08em;
+    }
+
+    .word-inner {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    /* Pola grid halus untuk latar mewah */
+    .bg-luxury-grid {
+      background-image: radial-gradient(rgba(124, 92, 255, 0.13) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    /* Custom scrollbar halus */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #030817;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #34304F;
+      border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7C5CFF;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-metriva-emerald selection:text-white">
+
+  <!-- =====================================================================
+       BAGIAN 1: TOP LUXURY BRAND HEADER / NAVBAR
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 w-full bg-white/85 backdrop-blur-md border-b border-slate-200/70 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logo & Brand Title Mewah -->
+      <a href="#" class="flex items-center gap-3 group">
+        <img src="https://cdn.phototourl.com/anon/2026-12-08-0c0c2eb5-665d-4cef-8b2b-baac6ec7ac02.jpg" alt="Logo" class="h-11 w-auto object-contain" />
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-xl tracking-wider text-metriva-navy">METRIVA</span>
+            <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-metriva-goldLight text-metriva-gold border border-metriva-gold/30">
+              Consulting
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-500 font-medium tracking-wide">
+            Business &amp; Growth Consulting
+          </p>
+        </div>
+      </a>
+
+      <!-- Menu Navigasi Desktop -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+        <a href="#tentang-metriva" class="hover:text-metriva-emerald transition-colors">Tentang METRIVA</a>
+        <a href="#mentor-bukti" class="hover:text-metriva-emerald transition-colors">Mentor &amp; Bukti</a>
+        <a href="#paket-harga" class="hover:text-metriva-emerald transition-colors">Paket Jasa</a>
+        <a href="#testimoni" class="hover:text-metriva-emerald transition-colors">Testimoni</a>
+        <a href="#faq" class="hover:text-metriva-emerald transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Tombol CTA Cepat ke WhatsApp -->
+      <div class="flex items-center gap-3">
+        <a href="javascript:void(0)" onclick="openWhatsApp('Halo Admin METRIVA, saya ingin konsultasi mengenai bisnis UMKM saya.')"
+           class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-metriva-emerald hover:bg-metriva-emeraldLight text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all cursor-pointer">
+          <!-- Icon WhatsApp SVG -->
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+          <span>Contact Us</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       BAGIAN 2 & 3 & 4: HERO SECTION (HEADLINE HOOK, SUBHEADLINE, CTA WHATSAPP)
+       ===================================================================== -->
+  <section class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 bg-luxury-grid overflow-hidden">
+    <!-- Aksen cahaya lembut di latar belakang -->
+    <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[380px] bg-gradient-to-r from-metriva-emerald/15 via-metriva-gold/15 to-metriva-emerald/10 blur-3xl rounded-full"></div>
+
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <!-- Slogan & Tagline Pill Mewah -->
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full bg-white border border-metriva-gold/40 shadow-sm mb-7">
+        <span class="w-2 h-2 rounded-full bg-metriva-emerald animate-pulse"></span>
+        <span class="text-xs sm:text-sm font-bold tracking-wide text-metriva-navy">
+          Where Finance Meets Growth
+        </span>
+        <span class="text-slate-300">•</span>
+        <span class="text-xs sm:text-sm font-semibold text-metriva-gold italic font-serif">
+          “Tumbuh dengan Arah”
+        </span>
+      </div>
+
+      <!-- HEADLINE HOOK (Dianimasikan muncul per kata oleh GSAP + ScrollTrigger) -->
+      <h1 class="gsap-word-reveal font-extrabold text-3xl sm:text-5xl lg:text-[40px] text-white leading-[1.15] tracking-tight max-w-4xl mx-auto">
+        Tau Gak?, Cashflow Yang Buruk Bisa Bikin Bisnis UMKM Tumbang Lebih Cepat. Jadi Pastikan Kamu Bukan Salah Satunya
+      </h1>
+
+      <!-- SUBHEADLINE (Dianimasikan muncul per kata oleh GSAP + ScrollTrigger) -->
+      <p style="color: #E2E8F0;" class="mt-6 text-base sm:text-lg lg:text-xl leading-relaxed max-w-3xl mx-auto font-normal">
+      <strong style="color: #FFFFFF;" class="font-bold"> Jika merasa Arus kas Bisnismu buuruk yuk consul ke kami METRIVA.id </strong> Siap membantu pelaku UMKM merapikan fondasi keuangan mulai dari pembukuan <span style="color: #A78BFA;" class="font-semibold">ARUS KAS </span>, Perhitungan HPP yang valid, Hingga laporan laba rugi, sekaligus membangun mesin pemasaran terstruktur & tertata lewat <span style="color: #A78BFA;" class="font-semibold">Meta Ads</span>.
+     </p>
+
+      <!-- Target Sektor UMKM Badges -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs font-semibold text-slate-600">
+        <span class="px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-2xs">🍜 Usaha Makanan</span>
+        <span class="px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-2xs">☕ Kedai Kopi</span>
+        <span class="px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-2xs">👗 Fashion &amp; Aksesoris</span>
+        <span class="px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-2xs">🧊 Frozen Food</span>
+      </div>
+
+      <!-- TOMBOL CONTACT US LANGSUNG KE WHATSAPP & CTA SEKUNDER -->
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="javascript:void(0)" onclick="openWhatsApp('Halo Tim METRIVA! Saya tertarik konsultasi untuk merapikan keuangan dan meningkatkan penjualan UMKM saya.')"
+           class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-metriva-emerald to-metriva-emeraldLight hover:from-metriva-navy hover:to-metriva-emerald text-white font-bold text-base shadow-xl shadow-metriva-emerald/25 hover:-translate-y-0.5 transition-all cursor-pointer">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+          <span>Yuk Konsultasi Dengan Kami</span>
+        </a>
+
+        <a href="#paket-harga"
+           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-white hover:bg-metriva-cream text-metriva-navy font-bold text-base border border-slate-200 shadow-sm transition-all">
+          <span>Lihat Paket Mulai Rp 50rb</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <!-- Trust Metrics Ringkas -->
+      <div class="mt-14 grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+        <div class="motion-card bg-white/90 backdrop-blur-xs border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+          <p class="text-2xl sm:text-3xl font-extrabold text-metriva-emerald">2 Pilar</p>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1 font-medium">Finance + Meta Ads Terpadu</p>
+        </div>
+        <div class="motion-card bg-white/90 backdrop-blur-xs border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+          <p class="text-2xl sm:text-3xl font-extrabold text-metriva-navy">Rp 200 Jt+</p>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1 font-medium">Track Record Scale-up 6 Bulan</p>
+        </div>
+        <div class="col-span-2 sm:col-span-1 motion-card bg-white/90 backdrop-blur-xs border border-slate-200/80 rounded-2xl p-4 shadow-sm">
+          <p class="text-2xl sm:text-3xl font-extrabold text-metriva-gold">100%</p>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1 font-medium">Praktis &amp; Siap Pakai UMKM</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       BAGIAN 5: PROBLEM CUSTOMER & SOLUSI (LANGSUNG NYAMBUNG KE PERKENALAN)
+       ===================================================================== -->
+  <section id="problem-solusi" class="py-20 bg-white border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header Problem -->
+      <div class="max-w-3xl mx-auto text-center mb-14">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-rose-600 bg-rose-50 px-3.5 py-1.5 rounded-full border border-rose-200/70 mb-3">
+          Realita Pemilik Usaha
+        </span>
+        <h2 class="gsap-word-reveal font-extrabold text-2xl sm:text-4xl text-metriva-navy leading-tight">
+          Apakah Bisnis Anda Sedang Mengalami Jebakan Ini?
+        </h2>
+        <p class="mt-4 text-slate-600 text-sm sm:text-base">
+          Banyak bisnis UMKM sebenarnya punya produk enak dan berkualitas, tetapi terhambat berkembang karena dua kebocoran utama: keuangan yang tidak tercatat dan promosi yang hanya mengandalkan tebak-tebakan.
+        </p>
+      </div>
+
+      <!-- Grid 4 Problem Customer -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="motion-card rounded-3xl p-6 bg-metriva-ivory border border-slate-200/80">
+          <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl font-bold mb-4">01</div>
+          <h3 class="font-bold text-lg text-metriva-navy mb-2">Uang Pribadi &amp; Usaha Tercampur</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Tidak tahu pasti berapa keuntungan bersih bulan ini karena pemasukan harian langsung terpakai untuk kebutuhan pribadi maupun belanja bahan tanpa pemisahan.
+          </p>
+        </div>
+
+        <div class="motion-card rounded-3xl p-6 bg-metriva-ivory border border-slate-200/80">
+          <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl font-bold mb-4">02</div>
+          <h3 class="font-bold text-lg text-metriva-navy mb-2">Salah Hitung HPP &amp; Harga Jual</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Orderan terlihat ramai dan sibuk dari pagi sampai malam, tapi setelah dihitung ulang ternyata marginnya tipis sekali—bahkan diam-diam rugi biaya operasional.
+          </p>
+        </div>
+
+        <div class="motion-card rounded-3xl p-6 bg-metriva-ivory border border-slate-200/80">
+          <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl font-bold mb-4">03</div>
+          <h3 class="font-bold text-lg text-metriva-navy mb-2">Iklan Meta Ads Boncos Tanpa Analisa</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Sudah keluar budget untuk iklan Instagram/Facebook Ads, tapi tidak tahu cara setting akun yang benar, salah target pasar, dan bingung membaca data hasil iklan.
+          </p>
+        </div>
+
+        <div class="motion-card rounded-3xl p-6 bg-metriva-ivory border border-slate-200/80">
+          <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl font-bold mb-4">04</div>
+          <h3 class="font-bold text-lg text-metriva-navy mb-2">Buntu Bikin Konten &amp; Copywriting</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Bingung merangkai kata-kata penawaran di landing page maupun ide konten promosi yang bisa meyakinkan calon pembeli untuk langsung order.
+          </p>
+        </div>
+      </div>
+
+      <!-- Jembatan Langsung: SOLUSI & PERKENALAN METRIVA -->
+      <div id="tentang-metriva" class="mt-16 rounded-3xl bg-gradient-to-br from-metriva-navy via-[#13293E] to-metriva-emerald p-8 sm:p-12 text-white shadow-luxury relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-72 h-72 bg-metriva-gold/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full bg-white/10 text-metriva-gold border border-metriva-gold/30 mb-4">
+              Solusi Terpadu • Perkenalkan METRIVA
+            </span>
+            <h2 class="gsap-word-reveal font-extrabold text-2xl sm:text-4xl leading-tight">
+              Saat Keuangan Rapi Bertemu Strategi Pemasaran yang Tepat
+            </h2>
+            <p class="mt-4 text-slate-200 text-sm sm:text-base leading-relaxed">
+              <strong class="text-white">METRIVA</strong> hadir sebagai partner konsultan bisnis UMKM yang menggabungkan dua fondasi terpenting dalam pertumbuhan usaha: <span class="text-metriva-gold font-semibold">Financial Management</span> dan <span class="text-metriva-gold font-semibold">Marketing &amp; Promotion</span>. Kami tidak sekadar memberi teori, tetapi menyiapkan sistem, file pembukuan, hingga akun &amp; strategi iklan yang siap Anda jalankan.
+            </p>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a href="javascript:void(0)" onclick="openWhatsApp('Halo METRIVA, saya ingin konsultasi solusi keuangan dan marketing untuk usaha saya.')"
+                 class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-metriva-gold hover:bg-amber-500 text-metriva-navy font-extrabold text-sm shadow-gold-glow transition-all cursor-pointer">
+                <span>Konsultasikan Masalah Bisnis Anda</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 2 Pilar Layanan Utama METRIVA -->
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Pilar 1: Financial Management -->
+            <div class="motion-card rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-6">
+              <div class="w-11 h-11 rounded-xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center font-bold text-lg mb-4">
+                📊
+              </div>
+              <h3 class="font-bold text-lg text-white mb-3">Financial Management</h3>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+                <li class="flex items-start gap-2"><span class="text-metriva-gold font-bold">✓</span> Pembukuan sederhana &amp; rekap transaksi</li>
+                <li class="flex items-start gap-2"><span class="text-metriva-gold font-bold">✓</span> Pembuatan laporan laba rugi &amp; arus kas</li>
+                <li class="flex items-start gap-2"><span class="text-metriva-gold font-bold">✓</span> Menghitung HPP &amp; keuntungan produk</li>
+                <li class="flex items-start gap-2"><span class="text-metriva-gold font-bold">✓</span> Membantu menentukan harga jual ideal</li>
+                <li class="flex items-start gap-2"><span class="text-metriva-gold font-bold">✓</span> Memisahkan uang pribadi &amp; usaha</li>
+              </ul>
+            </div>
+
+            <!-- Pilar 2: Marketing & Promotion -->
+            <div class="motion-card rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-6">
+              <div class="w-11 h-11 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center font-bold text-lg mb-4">
+                🚀
+              </div>
+              <h3 class="font-bold text-lg text-white mb-3">Marketing &amp; Promotion</h3>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+                <li class="flex items-start gap-2"><span class="text-metriva-gold font-bold">✓</span> Setting akun Meta Ads siap jalan</li>
+                <li class="flex items-start gap-2"><span class="text-metriva-gold font-bold">✓</span> Copywriting landing page konversi tinggi</li>
+                <li class="flex items-start gap-2"><span class="text-metriva-gold font-bold">✓</span> Strategi membangun &amp; scale-up bisnis</li>
+                <li class="flex items-start gap-2"><span class="text-metriva-gold font-bold">✓</span> Panduan membuat konten promosi AI</li>
+                <li class="flex items-start gap-2"><span class="text-metriva-gold font-bold">✓</span> Cara membaca &amp; analisa performa iklan</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       BAGIAN 6: PERKENALAN 2 MENTOR (1 FINANCE, 1 META ADS) + BUKTI 6 BULAN 200 JUTA
+       =====================================================================
+       CARA MUDAH GANTI FOTO MENTOR & GAMBAR BUKTI:
+       Anda bisa langsung mengubah atribut src="..." pada tag <img> di bawah ini,
+       ATAU cukup ubah link gambarnya pada bagian "PENGATURAN MUDAH" di script paling bawah!
+       ===================================================================== -->
+  <section id="mentor-bukti" class="py-20 bg-metriva-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-14">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-metriva-emerald bg-metriva-emeraldSoft px-3.5 py-1.5 rounded-full mb-3">
+          Praktisi &amp; Bukti Nyata
+        </span>
+        <h2 class="gsap-word-reveal font-extrabold text-2xl sm:text-4xl text-metriva-navy leading-tight">
+          Dibimbing Langsung oleh 2 Praktisi dengan Track Record Terukur
+        </h2>
+        <p class="mt-4 text-slate-600 text-sm sm:text-base">
+          Bukan sekadar teori buku. Anda didampingi langsung oleh praktisi keuangan UMKM dan spesialis Meta Ads yang telah membuktikan hasil nyata di lapangan.
+        </p>
+      </div>
+
+      <!-- Grid 2 Kartu Mentor -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- ================= KARTU MENTOR 1: FINANCE ================= -->
+        <div class="motion-card bg-white rounded-3xl border border-slate-200/80 shadow-luxury overflow-hidden flex flex-col">
+          <div class="p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6 border-b border-slate-100">
+            <!-- UPLOAD / GANTI FOTO MENTOR 1 DI SINI -->
+            <div class="relative shrink-0">
+              <img id="img-mentor-finance"
+                   src="https://placehold.co/300x300/0B5D4B/FFFFFF?text=Foto+Mentor+Finance"
+                   onerror="this.src='https://placehold.co/300x300/0B5D4B/FFFFFF?text=Mentor+Finance'"
+                   alt="Mentor Financial Management METRIVA"
+                   class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl object-cover border-4 border-metriva-emeraldSoft shadow-md" />
+              <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-metriva-emerald text-white shadow-xs">
+                Finance Lead
+              </span>
+            </div>
+
+            <div class="text-center sm:text-left">
+              <p class="text-xs font-bold uppercase tracking-wider text-metriva-emerald">Mentor 01 • Financial Management</p>
+              <h3 id="name-mentor-finance" class="text-xl sm:text-2xl font-extrabold text-metriva-navy mt-1">
+                Raka Pratama, S.E.
+              </h3>
+              <p class="text-xs font-semibold text-slate-500 mt-0.5">UMKM Cashflow, HPP &amp; Profit Structure Specialist</p>
+              <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                Berpengalaman membantu puluhan pelaku usaha kuliner, kedai kopi, dan retail merapikan pembukuan berantakan menjadi laporan laba rugi &amp; arus kas yang jernih serta menentukan margin harga jual yang sehat.
+              </p>
+            </div>
+          </div>
+
+          <!-- Lampiran Bukti Hasil Mentor 1 (Bisa Ganti Gambar Screenshot Laporan / Profit) -->
+          <div class="p-6 sm:p-8 bg-slate-50/70 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-metriva-navy flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-metriva-emerald"></span>
+                  Bukti Audit &amp; Efisiensi Margin Klien
+                </span>
+                <span class="text-xs font-bold text-metriva-emerald bg-metriva-emeraldSoft px-2.5 py-1 rounded-full">
+                  Profit Naik +38%
+                </span>
+              </div>
+
+              <!-- SLOT GAMBAR BUKTI 1 (Klik untuk memperbesar) -->
+              <div onclick="openProofModal('img-proof-finance', 'Bukti Laporan Keuangan, Perhitungan HPP & Efisiensi Laba Bersih Klien')"
+                   class="group relative rounded-2xl overflow-hidden border border-slate-200 bg-white cursor-zoom-in shadow-xs">
+                <img id="img-proof-finance"
+                     src="https://placehold.co/800x460/FAF9F6/0F1E2E?text=Upload+Screenshot+Laporan+Laba+Rugi+%26+HPP+Di+Sini"
+                     onerror="this.src='https://placehold.co/800x460/FAF9F6/0F1E2E?text=Bukti+Laporan+Keuangan'"
+                     alt="Bukti Laporan Keuangan dan Laba Rugi Klien METRIVA"
+                     class="w-full h-52 sm:h-56 object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div class="absolute inset-0 bg-metriva-navy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  <span class="px-4 py-2 rounded-full bg-white text-metriva-navy text-xs font-bold shadow-md">
+                    🔍 Klik untuk Perbesar Bukti
+                  </span>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 mt-3">
+              *Dokumentasi restrukturisasi HPP, pemisahan rekening usaha, dan laporan laba rugi Google Sheets klien UMKM.
+            </p>
+          </div>
+        </div>
+
+        <!-- ================= KARTU MENTOR 2: META ADS & GROWTH ================= -->
+        <div class="motion-card bg-white rounded-3xl border border-slate-200/80 shadow-luxury overflow-hidden flex flex-col">
+          <div class="p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6 border-b border-slate-100">
+            <!-- UPLOAD / GANTI FOTO MENTOR 2 DI SINI -->
+            <div class="relative shrink-0">
+              <img id="img-mentor-ads"
+                   src="https://placehold.co/300x300/0F1E2E/C59B47?text=Foto+Mentor+Meta+Ads"
+                   onerror="this.src='https://placehold.co/300x300/0F1E2E/C59B47?text=Mentor+Meta+Ads'"
+                   alt="Mentor Meta Ads dan Marketing METRIVA"
+                   class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl object-cover border-4 border-metriva-goldLight shadow-md" />
+              <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-metriva-gold text-metriva-navy shadow-xs">
+                Meta Ads Lead
+              </span>
+            </div>
+
+            <div class="text-center sm:text-left">
+              <p class="text-xs font-bold uppercase tracking-wider text-metriva-gold">Mentor 02 • Meta Ads &amp; Digital Growth</p>
+              <h3 id="name-mentor-ads" class="text-xl sm:text-2xl font-extrabold text-metriva-navy mt-1">
+                Dimas Mahendra
+              </h3>
+              <p class="text-xs font-semibold text-slate-500 mt-0.5">Performance Marketer, Landing Page &amp; AI Content Strategist</p>
+              <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                Spesialis periklanan Meta Ads (Facebook &amp; Instagram Ads) dan optimasi konversi landing page yang fokus mendatangkan pembeli tertarget tanpa membakar budget iklan secara sia-sia.
+              </p>
+            </div>
+          </div>
+
+          <!-- Lampiran Bukti Hasil Mentor 2 (6 Bulan Hasilkan 200 Juta) -->
+          <div class="p-6 sm:p-8 bg-slate-50/70 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-metriva-navy flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-metriva-gold"></span>
+                  Bukti Dashboard Penjualan &amp; Iklan
+                </span>
+                <span class="text-xs font-extrabold text-white bg-metriva-goldLight border border-metriva-gold/40 px-2.5 py-1 rounded-full">
+                  🏆 6 Bulan Hasilkan Rp 200 Juta
+                </span>
+              </div>
+
+              <!-- SLOT GAMBAR BUKTI 2: 6 BULAN HASILKAN 200 JUTA (Klik untuk memperbesar) -->
+              <div onclick="openProofModal('img-proof-ads', 'Bukti Dashboard Performa: 6 Bulan Menghasilkan Omzet Rp 200 Juta')"
+                   class="group relative rounded-2xl overflow-hidden border border-slate-200 bg-white cursor-zoom-in shadow-xs">
+                <img id="img-proof-ads"
+                     src="https://placehold.co/800x460/0F1E2E/F6EEDB?text=Upload+Screenshot+Bukti+6+Bulan+200+Juta+Di+Sini"
+                     onerror="this.src='https://placehold.co/800x460/0F1E2E/F6EEDB?text=Bukti+6+Bulan+200+Juta'"
+                     alt="Bukti 6 Bulan Hasilkan 200 Juta dari Meta Ads dan Funnel"
+                     class="w-full h-52 sm:h-56 object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div class="absolute inset-0 bg-metriva-navy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  <span class="px-4 py-2 rounded-full bg-white text-metriva-navy text-xs font-bold shadow-md">
+                    🔍 Klik untuk Perbesar Bukti 200 Juta
+                  </span>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 mt-3">
+              *Hasil akumulasi penjualan Rp 200.000.000 dalam 6 bulan melalui kombinasi struktur penawaran, landing page, dan Meta Ads.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       BAGIAN 7: PRICING / PAKET JASA (DISUSUN MENYAMPING 3 KOLOM)
+       ===================================================================== -->
+  <section id="paket-harga" class="py-20 bg-white border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-14">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-metriva-emerald bg-metriva-emeraldSoft px-3.5 py-1.5 rounded-full mb-3">
+          Investasi Terjangkau untuk UMKM
+        </span>
+        <h2 class="gsap-word-reveal font-extrabold text-2xl sm:text-4xl text-metriva-navy leading-tight">
+          Pilih Paket Pendampingan Sesuai Kebutuhan Bisnis Anda
+        </h2>
+        <p class="mt-4 text-slate-600 text-sm sm:text-base">
+          Mulai dari merapikan pembukuan saja, menyiapkan mesin iklan Meta Ads, hingga paket lengkap pertumbuhan bisnis menyeluruh.
+        </p>
+      </div>
+
+      <!-- SUSUNAN HARGA MENYAMPING (3 KOLOM HORIZONTAL DI DESKTOP) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
+
+        <!-- ================= PAKET 1: BASIC FINANCE ================= -->
+        <div class="motion-card rounded-3xl bg-metriva-ivory border border-slate-200 p-7 sm:p-8 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-100 text-metriva-emerald">
+                Fondasi Keuangan
+              </span>
+              <span class="text-xs font-semibold text-slate-400">Paket 01</span>
+            </div>
+
+            <h3 class="text-2xl font-extrabold text-metriva-navy">Basic Finance</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Cocok untuk UMKM yang ingin pembukuan rapi dan tahu kondisi untung-rugi usaha secara jelas.
+            </p>
+
+            <!-- Harga Paket 1 -->
+            <div class="mt-6 pb-6 border-b border-slate-200">
+              <p class="text-xs font-semibold text-slate-400 uppercase">Investasi Layanan</p>
+              <div class="mt-1 flex items-baseline gap-1.5">
+                <span class="text-2xl sm:text-3xl font-extrabold text-metriva-navy">Rp 50.000</span>
+                <span class="text-sm font-bold text-slate-500">- Rp 250.000</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">*Menyesuaikan skala &amp; jumlah transaksi usaha</p>
+            </div>
+
+            <!-- Cakupan Layanan -->
+            <div class="mt-6">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-metriva-navy mb-3">Cakupan Layanan:</p>
+              <ul class="space-y-2.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2.5"><span class="text-metriva-emerald font-bold">✓</span> Pembukuan pemasukan dan pengeluaran</li>
+                <li class="flex items-start gap-2.5"><span class="text-metriva-emerald font-bold">✓</span> Pencatatan transaksi usaha</li>
+                <li class="flex items-start gap-2.5"><span class="text-metriva-emerald font-bold">✓</span> Rekap keuangan rapi</li>
+                <li class="flex items-start gap-2.5"><span class="text-metriva-emerald font-bold">✓</span> Pembuatan laporan laba rugi sederhana</li>
+                <li class="flex items-start gap-2.5"><span class="text-metriva-emerald font-bold">✓</span> Pembuatan laporan arus kas sederhana</li>
+                <li class="flex items-start gap-2.5"><span class="text-metriva-emerald font-bold">✓</span> Konsultasi dasar pengelolaan keuangan</li>
+              </ul>
+            </div>
+
+            <!-- Hasil yang Diterima -->
+            <div class="mt-6 p-4 rounded-2xl bg-white border border-slate-200/80">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-metriva-emerald mb-2">Hasil yang Diterima:</p>
+              <ul class="space-y-1.5 text-xs text-slate-600">
+                <li>• File pembukuan keuangan (Google Sheets)</li>
+                <li>• Rekap pemasukan &amp; pengeluaran</li>
+                <li>• Laporan laba rugi &amp; arus kas sederhana</li>
+                <li>• Ringkasan kondisi keuangan usaha</li>
+              </ul>
+            </div>
+          </div>
+
+          <a href="javascript:void(0)" onclick="openWhatsApp('Halo METRIVA, saya ingin memesan *Paket Basic Finance (Rp 50.000 - Rp 250.000)*. Boleh info detailnya?')"
+             class="mt-8 w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-metriva-navy text-metriva-navy hover:text-white border-2 border-metriva-navy font-bold text-sm transition-all cursor-pointer">
+            <span>Pilih Paket Basic Finance</span>
+            <span>→</span>
+          </a>
+        </div>
+
+        <!-- ================= PAKET 2: MARKETING SUPPORT ================= -->
+        <div class="motion-card rounded-3xl bg-metriva-ivory border border-slate-200 p-7 sm:p-8 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-800">
+                Akselerasi Promosi
+              </span>
+              <span class="text-xs font-semibold text-slate-400">Paket 02</span>
+            </div>
+
+            <h3 class="text-2xl font-extrabold text-metriva-navy">Marketing Support</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Cocok untuk UMKM yang ingin mulai beriklan di Meta Ads, punya copywriting jualan, dan konten AI.
+            </p>
+
+            <!-- Harga Paket 2 -->
+            <div class="mt-6 pb-6 border-b border-slate-200">
+              <p class="text-xs font-semibold text-slate-400 uppercase">Investasi Layanan</p>
+              <div class="mt-1 flex items-baseline gap-1.5">
+                <span class="text-2xl sm:text-3xl font-extrabold text-metriva-navy">Rp 50.000</span>
+                <span class="text-sm font-bold text-slate-500">- Rp 200.000</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">*Menyesuaikan kebutuhan setup &amp; materi</p>
+            </div>
+
+            <!-- Cakupan Layanan -->
+            <div class="mt-6">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-metriva-navy mb-3">Cakupan Layanan:</p>
+              <ul class="space-y-2.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2.5"><span class="text-metriva-emerald font-bold">✓</span> Analisis dasar produk dan target pasar</li>
+                <li class="flex items-start gap-2.5"><span class="text-metriva-emerald font-bold">✓</span> Rekomendasi copywriting landing page</li>
+                <li class="flex items-start gap-2.5"><span class="text-metriva-emerald font-bold">✓</span> Arahan pengembangan pemasaran digital</li>
+                <li class="flex items-start gap-2.5"><span class="text-metriva-emerald font-bold">✓</span> Setting akun Meta Ads siap jalan</li>
+                <li class="flex items-start gap-2.5"><span class="text-metriva-emerald font-bold">✓</span> Cara membuat konten promosi dengan AI</li>
+              </ul>
+            </div>
+
+            <!-- Hasil yang Diterima -->
+            <div class="mt-6 p-4 rounded-2xl bg-white border border-slate-200/80">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-metriva-gold mb-2">Hasil yang Diterima:</p>
+              <ul class="space-y-1.5 text-xs text-slate-600">
+                <li>• Analisa produk, keunggulan &amp; target pasar</li>
+                <li>• Draft landing page (headline, deskripsi, CTA)</li>
+                <li>• Strategi pemasaran &amp; pilihan platform</li>
+                <li>• Akun Meta Ads yang sudah dibantu disiapkan</li>
+                <li>• Panduan penggunaan AI dari prompt hingga hasil</li>
+              </ul>
+            </div>
+          </div>
+
+          <a href="javascript:void(0)" onclick="openWhatsApp('Halo METRIVA, saya ingin memesan *Paket Marketing Support (Rp 50.000 - Rp 200.000)*. Boleh info detailnya?')"
+             class="mt-8 w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-metriva-navy text-metriva-navy hover:text-white border-2 border-metriva-navy font-bold text-sm transition-all cursor-pointer">
+            <span>Pilih Paket Marketing Support</span>
+            <span>→</span>
+          </a>
+        </div>
+
+        <!-- ================= PAKET 3: BUSINESS GROWTH (BEST SELLER / ALL-IN-ONE) ================= -->
+        <div class="motion-card relative rounded-3xl bg-gradient-to-b from-metriva-navy to-[#132C42] text-white border-2 border-metriva-gold p-7 sm:p-8 flex flex-col justify-between shadow-luxury">
+          <!-- Badge Best Seller -->
+          <div class="absolute -top-3.5 right-6 px-4 py-1 rounded-full bg-gradient-to-r from-metriva-gold to-amber-400 text-metriva-navy text-xs font-extrabold uppercase tracking-wider shadow-md">
+            ⭐ Paling Lengkap &amp; Direkomendasikan
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-white/10 text-metriva-gold border border-metriva-gold/30">
+                Finance + Marketing
+              </span>
+              <span class="text-xs font-semibold text-slate-300">Paket 03</span>
+            </div>
+
+            <h3 class="text-2xl font-extrabold text-white">Business Growth</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              Solusi menyeluruh merapikan keuangan, hitung HPP, sekaligus membangun mesin pemasaran &amp; Meta Ads.
+            </p>
+
+            <!-- Harga Paket 3 -->
+            <div class="mt-6 pb-6 border-b border-white/15">
+              <p class="text-xs font-semibold text-metriva-gold uppercase">Investasi All-in-One</p>
+              <div class="mt-1 flex items-baseline gap-1.5">
+                <span class="text-2xl sm:text-3xl font-extrabold text-white">Rp 250.000</span>
+                <span class="text-sm font-bold text-slate-300">- Rp 600.000</span>
+              </div>
+              <p class="text-[11px] text-slate-300 mt-1">*Pendampingan lengkap 2 divisi (Finance + Ads)</p>
+            </div>
+
+            <!-- Cakupan Layanan Gabungan -->
+            <div class="mt-6 space-y-4">
+              <div>
+                <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-300 mb-2">1. Financial Management:</p>
+                <ul class="space-y-1.5 text-xs sm:text-sm text-slate-200">
+                  <li class="flex items-start gap-2"><span class="text-metriva-gold font-bold">✓</span> Pencatatan, rekap transaksi, laba rugi &amp; arus kas</li>
+                  <li class="flex items-start gap-2"><span class="text-metriva-gold font-bold">✓</span> Perhitungan HPP, keuntungan &amp; rekomendasi harga jual</li>
+                  <li class="flex items-start gap-2"><span class="text-metriva-gold font-bold">✓</span> Evaluasi &amp; rekomendasi pengelolaan keuangan</li>
+                </ul>
+              </div>
+
+              <div>
+                <p class="text-xs font-extrabold uppercase tracking-wider text-metriva-gold mb-2">2. Marketing &amp; Promotion:</p>
+                <ul class="space-y-1.5 text-xs sm:text-sm text-slate-200">
+                  <li class="flex items-start gap-2"><span class="text-metriva-gold font-bold">✓</span> Analisa produk, target pasar &amp; arah pemasaran digital</li>
+                  <li class="flex items-start gap-2"><span class="text-metriva-gold font-bold">✓</span> Copywriting landing page &amp; setting akun Meta Ads</li>
+                  <li class="flex items-start gap-2"><span class="text-metriva-gold font-bold">✓</span> Panduan konten AI &amp; rekomendasi pengembangan bisnis</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Hasil yang Diterima -->
+            <div class="mt-6 p-4 rounded-2xl bg-white/10 border border-white/15">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-metriva-gold mb-2">Seluruh Hasil yang Diterima:</p>
+              <ul class="space-y-1 text-xs text-slate-200">
+                <li>• File Google Sheets, rekap, laba rugi &amp; arus kas</li>
+                <li>• Perhitungan HPP, profit &amp; rekomendasi harga jual</li>
+                <li>• Analisa produk, keunggulan &amp; peluang bisnis</li>
+                <li>• Draft copywriting landing page + panduan konten &amp; akun Meta Ads</li>
+              </ul>
+            </div>
+          </div>
+
+          <a href="javascript:void(0)" onclick="openWhatsApp('Halo METRIVA, saya tertarik mengambil paket lengkap *Business Growth (Rp 250.000 - Rp 600.000)*. Mohon arahannya!')"
+             class="mt-8 w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-gradient-to-r from-metriva-gold to-amber-400 hover:from-amber-400 hover:to-metriva-gold text-metriva-navy font-extrabold text-sm shadow-gold-glow transition-all cursor-pointer">
+            <span>Ambil Paket Business Growth</span>
+            <span>→</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       BAGIAN 8: TESTIMONI KLIEN UMKM
+       ===================================================================== -->
+  <section id="testimoni" class="py-20 bg-metriva-ivory border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-14">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-metriva-emerald bg-metriva-emeraldSoft px-3.5 py-1.5 rounded-full mb-3">
+          Kata Pelaku UMKM
+        </span>
+        <h2 class="gsap-word-reveal font-extrabold text-2xl sm:text-4xl text-metriva-navy leading-tight">
+          Perubahan Nyata Setelah Bisnis Punya Arah Keuangan &amp; Iklan
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Testimoni 1 -->
+        <div class="motion-card bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-amber-400 text-sm mb-3">★★★★★</div>
+            <p class="text-sm text-slate-600 leading-relaxed italic">
+              “Awalnya jualan kopi sehari lumayan ramai tapi pas akhir bulan bingung uangnya ke mana. Dibantu tim METRIVA hitung ulang HPP per cup dan rapiin Google Sheets, ternyata ada 3 menu yang marginnya bocor. Sekarang profit jauh lebih kerasa!”
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-metriva-emeraldSoft text-metriva-emerald font-bold flex items-center justify-center text-sm">AR</div>
+            <div>
+              <p class="text-sm font-bold text-metriva-navy">Andi Ramadhan</p>
+              <p class="text-xs text-slate-500">Owner Kedai Kopi Senja</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimoni 2 -->
+        <div class="motion-card bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-amber-400 text-sm mb-3">★★★★★</div>
+            <p class="text-sm text-slate-600 leading-relaxed italic">
+              “Dulu asal klik tombol promosikan postingan di IG dan habis jutaan tanpa hasil. Setelah ambil paket Business Growth, akun Meta Ads disetting dari nol, dibuatkan draft landing page, dan diajarkan bikin konten AI. Leads WhatsApp naik drastis.”
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-metriva-goldLight text-metriva-gold font-bold flex items-center justify-center text-sm">DN</div>
+            <div>
+              <p class="text-sm font-bold text-metriva-navy">Desi Novitasari</p>
+              <p class="text-xs text-slate-500">Brand Fashion &amp; Hijab Lokal</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimoni 3 -->
+        <div class="motion-card bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-amber-400 text-sm mb-3">★★★★★</div>
+            <p class="text-sm text-slate-600 leading-relaxed italic">
+              “Template pembukuan Google Sheets-nya gampang banget dipakai bahkan buat saya yang gaptek akuntansi. Laporan laba rugi dan arus kas langsung kebaca otomatis setiap kali input pemasukan dan belanja bahan.”
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-metriva-emeraldSoft text-metriva-emerald font-bold flex items-center justify-center text-sm">SW</div>
+            <div>
+              <p class="text-sm font-bold text-metriva-navy">Siti Wahyuni</p>
+              <p class="text-xs text-slate-500">Usaha Kuliner &amp; Catering</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimoni 4 -->
+        <div class="motion-card bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-amber-400 text-sm mb-3">★★★★★</div>
+            <p class="text-sm text-slate-600 leading-relaxed italic">
+              “Sangat terbantu untuk menentukan harga paket reseller frozen food. Kami jadi punya patokan harga jual yang aman untuk promo Meta Ads tanpa takut rugi di ongkir maupun kemasan.”
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-metriva-goldLight text-metriva-gold font-bold flex items-center justify-center text-sm">BP</div>
+            <div>
+              <p class="text-sm font-bold text-metriva-navy">Budi Prasetyo</p>
+              <p class="text-xs text-slate-500">Distributor Frozen Food</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       BAGIAN 9: FAQ (FREQUENTLY ASKED QUESTIONS)
+       ===================================================================== -->
+  <section id="faq" class="py-20 bg-white border-t border-slate-200/70">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-metriva-emerald bg-metriva-emeraldSoft px-3.5 py-1.5 rounded-full mb-3">
+          Pertanyaan Umum
+        </span>
+        <h2 class="gsap-word-reveal font-extrabold text-2xl sm:text-4xl text-metriva-navy">
+          Hal yang Sering Ditanyakan Pemilik UMKM
+        </h2>
+      </div>
+
+      <div class="space-y-4" id="faq-container">
+        <!-- FAQ 1 -->
+        <div class="faq-item rounded-2xl border border-slate-200 bg-metriva-ivory overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-metriva-navy text-sm sm:text-base cursor-pointer">
+            <span>Apakah layanan METRIVA cocok untuk usaha kecil yang baru mulai atau belum punya pembukuan sama sekali?</span>
+            <span class="faq-icon text-metriva-emerald text-xl font-bold transition-transform">+</span>
+          </button>
+          <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
+            Sangat cocok. Justru di tahap awal atau saat transaksi mulai ramai, pembukuan sederhana, pemisahan rekening pribadi-usaha, dan perhitungan HPP sangat krusial agar bisnis tidak bocor di tengah jalan. Semua template Google Sheets kami buat praktis dan mudah diisi dari HP maupun laptop.
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item rounded-2xl border border-slate-200 bg-metriva-ivory overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-metriva-navy text-sm sm:text-base cursor-pointer">
+            <span>Bagaimana sistem pengerjaan dan konsultasinya? Apakah bisa online dari luar kota?</span>
+            <span class="faq-icon text-metriva-emerald text-xl font-bold transition-transform">+</span>
+          </button>
+          <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
+            Bisa 100% online dari seluruh Indonesia. Diskusi awal, pengumpulan data transaksi/produk, pengiriman file Google Sheets, draft copywriting landing page, hingga panduan setting Meta Ads dilakukan secara terstruktur melalui WhatsApp dan sesi online meeting.
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item rounded-2xl border border-slate-200 bg-metriva-ivory overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-metriva-navy text-sm sm:text-base cursor-pointer">
+            <span>Kenapa rentang harga tiap paket berbentuk range (misalnya Rp 50.000 - Rp 250.000)?</span>
+            <span class="faq-icon text-metriva-emerald text-xl font-bold transition-transform">+</span>
+          </button>
+          <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
+            Karena kebutuhan tiap UMKM berbeda-beda. Misalnya untuk usaha dengan 5 varian menu tentu berbeda beban perhitungannya dibanding usaha dengan 40 SKU produk dan ratusan transaksi harian. Sebelum mulai, kami akan menginformasikan biaya pastinya secara transparan di awal tanpa biaya tersembunyi.
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item rounded-2xl border border-slate-200 bg-metriva-ivory overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-metriva-navy text-sm sm:text-base cursor-pointer">
+            <span>Apakah biaya paket Marketing Support / Business Growth sudah termasuk saldo iklan Meta Ads?</span>
+            <span class="faq-icon text-metriva-emerald text-xl font-bold transition-transform">+</span>
+          </button>
+          <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
+            Biaya paket adalah jasa konsultasi, riset produk &amp; target pasar, pembuatan draft copywriting landing page, penyiapan/setting akun Meta Ads, serta panduan konten AI. Untuk saldo top-up iklan Meta Ads dibayarkan langsung oleh pemilik usaha ke akun iklannya masing-masing agar 100% transparan dan aset iklan sepenuhnya milik Anda.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       BAGIAN 10: DESKRIPSI BISNIS, KEPANJANGAN METRIVA & FILOSOFI PERUSAHAAN
+       ===================================================================== -->
+  <footer class="bg-metriva-navy text-white pt-20 pb-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Deskripsi Bisnis & Definisi METRIVA -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-white/10">
+        <div class="lg:col-span-5">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-metriva-emerald to-metriva-gold flex items-center justify-center text-white font-serif font-bold text-xl">
+              M
+            </div>
+            <div>
+              <h3 class="font-extrabold text-2xl tracking-wider text-white">METRIVA</h3>
+              <p class="text-xs text-metriva-gold font-semibold">Where Finance Meets Growth • Tumbuh dengan Arah</p>
+            </div>
+          </div>
+
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            <strong class="text-white">METRIVA Business &amp; Growth Consulting</strong> adalah perusahaan konsultan bisnis yang membantu pelaku usaha membangun fondasi keuangan yang sehat, mengembangkan strategi pemasaran yang efektif, serta menciptakan pertumbuhan bisnis yang terukur dan berkelanjutan.
+          </p>
+
+          <!-- 5 Filosofi Perusahaan -->
+          <div class="mt-7">
+            <p class="text-xs font-extrabold uppercase tracking-widest text-metriva-gold mb-3">Filosofi Perusahaan Kami:</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-200"><strong class="text-white">Integrity:</strong> Kejujuran &amp; tanggung jawab</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-200"><strong class="text-white">Clarity:</strong> Kejelasan setiap keputusan</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-200"><strong class="text-white">Strategy:</strong> Bertindak berdasar rencana</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-200"><strong class="text-white">Growth:</strong> Berkembang &amp; berinovasi</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-200"><strong class="text-white">Sustainability:</strong> Sukses jangka panjang</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kepanjangan Akronim M-E-T-R-I-V-A -->
+        <div class="lg:col-span-7">
+          <p class="text-xs font-extrabold uppercase tracking-widest text-metriva-gold mb-4">
+            Filosofi Nama M · E · T · R · I · V · A
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+              <span class="text-xl font-serif font-bold text-metriva-gold">M</span>
+              <p class="font-bold text-sm text-white mt-0.5">Management</p>
+              <p class="text-[11px] text-slate-400">Pengelolaan usaha unggul</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+              <span class="text-xl font-serif font-bold text-metriva-gold">E</span>
+              <p class="font-bold text-sm text-white mt-0.5">Excellence</p>
+              <p class="text-[11px] text-slate-400">Standar kerja berkualitas</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+              <span class="text-xl font-serif font-bold text-metriva-gold">T</span>
+              <p class="font-bold text-sm text-white mt-0.5">Transformation</p>
+              <p class="text-[11px] text-slate-400">Perubahan sistem terarah</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+              <span class="text-xl font-serif font-bold text-metriva-gold">R</span>
+              <p class="font-bold text-sm text-white mt-0.5">Revenue</p>
+              <p class="text-[11px] text-slate-400">Peningkatan pendapatan</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+              <span class="text-xl font-serif font-bold text-metriva-gold">I</span>
+              <p class="font-bold text-sm text-white mt-0.5">Innovation</p>
+              <p class="text-[11px] text-slate-400">Adaptif teknologi &amp; AI</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+              <span class="text-xl font-serif font-bold text-metriva-gold">V</span>
+              <p class="font-bold text-sm text-white mt-0.5">Value</p>
+              <p class="text-[11px] text-slate-400">Penciptaan nilai nyata</p>
+            </div>
+            <div class="col-span-2 p-3.5 rounded-2xl bg-gradient-to-r from-metriva-emerald/40 to-metriva-gold/20 border border-metriva-gold/30 flex flex-col justify-center">
+              <div class="flex items-center gap-2">
+                <span class="text-xl font-serif font-bold text-metriva-gold">A</span>
+                <p class="font-bold text-sm text-white">Advancement</p>
+              </div>
+              <p class="text-[11px] text-slate-200 mt-1">Kemajuan bisnis yang terukur dan berkelanjutan.</p>
+            </div>
+          </div>
+
+          <!-- CTA Akhir di Footer -->
+          <div class="mt-6 p-5 rounded-2xl bg-white/5 border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <p class="font-bold text-base text-white">Siap Membangun Bisnis yang Sehat &amp; Bertumbuh?</p>
+              <p class="text-xs text-slate-300">Konsultasi awal gratis untuk menentukan paket yang paling pas untuk UMKM Anda.</p>
+            </div>
+            <a href="javascript:void(0)" onclick="openWhatsApp('Halo Admin METRIVA, saya siap konsultasi untuk mengembangkan bisnis UMKM saya!')"
+               class="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-metriva-emerald hover:bg-metriva-emeraldLight text-white font-bold text-sm shadow-lg transition-all cursor-pointer">
+              <span>Chat WhatsApp Sekarang</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>© 2026 METRIVA Business &amp; Growth Consulting. All Rights Reserved.</p>
+        <p>Where Finance Meets Growth • Tumbuh dengan Arah</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       BAGIAN 11: LIVE SALES POPUP (MUNCUL OTOMATIS SETIAP 5 DETIK)
+       ===================================================================== -->
+  <div id="sales-popup"
+       class="fixed bottom-4 left-4 z-50 max-w-xs sm:max-w-sm bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl p-3.5 shadow-2xl transition-all duration-500 opacity-0 translate-y-6 pointer-events-none">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-metriva-emeraldSoft text-metriva-emerald flex items-center justify-center font-extrabold text-sm shrink-0">
+        ✓
+      </div>
+      <div class="pr-4">
+        <p id="sales-popup-text" class="text-xs sm:text-sm text-metriva-navy font-medium leading-snug">
+          <strong class="font-extrabold">Desi</strong> baru saja membeli <strong class="text-metriva-emerald">Paket Business Growth</strong>
+        </p>
+        <p id="sales-popup-time" class="text-[11px] text-slate-400 mt-0.5">
+          Baru saja • Terverifikasi
+        </p>
+      </div>
+      <button type="button" onclick="hideSalesPopup()" aria-label="Tutup notifikasi"
+              class="absolute top-2 right-2.5 text-slate-400 hover:text-slate-700 text-sm font-bold cursor-pointer">
+        ×
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL LIGHTBOX UNTUK MEMPERBESAR BUKTI GAMBAR (200 JUTA / LAPORAN)
+       ===================================================================== -->
+  <div id="proof-modal" onclick="closeProofModal()"
+       class="fixed inset-0 z-50 hidden bg-metriva-navy/85 backdrop-blur-xs p-4 sm:p-8 flex items-center justify-center">
+    <div onclick="event.stopPropagation()" class="relative max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl">
+      <div class="px-6 py-4 bg-metriva-ivory border-b border-slate-200 flex items-center justify-between">
+        <p id="proof-modal-caption" class="font-bold text-sm sm:text-base text-metriva-navy">Bukti Hasil Klien</p>
+        <button type="button" onclick="closeProofModal()"
+                class="w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 text-metriva-navy font-bold flex items-center justify-center cursor-pointer">
+          ×
+        </button>
+      </div>
+      <div class="p-4 bg-slate-900 flex items-center justify-center">
+        <img id="proof-modal-img" src="" alt="Perbesar Bukti" class="max-h-[75vh] w-auto object-contain rounded-xl" />
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       PENGATURAN MUDAH (KONFIGURASI UTAMA LANDING PAGE)
+       Cukup edit data di dalam objek METRIVA_CONFIG di bawah ini tanpa
+       perlu mengutak-atik kode HTML di atas!
+       ===================================================================== -->
+  <script>
+    const METRIVA_CONFIG = {
+      // 1. Ganti dengan Nomor WhatsApp Admin Anda (gunakan format 628..., tanpa tanda + atau spasi)
+      whatsappNumber: "62882005666110",
+
+      // 2. Pengaturan Mentor 1 (Finance) & Foto Bukti Laporan Keuangan
+      mentorFinance: {
+        name: "Raka Pratama, S.E.",
+        photoUrl: "https://placehold.co/300x300/0B5D4B/FFFFFF?text=Foto+Mentor+Finance",
+        proofImageUrl: "https://placehold.co/800x460/FAF9F6/0F1E2E?text=Upload+Screenshot+Laporan+Laba+Rugi+%26+HPP+Di+Sini"
+      },
+
+      // 3. Pengaturan Mentor 2 (Meta Ads) & Foto Bukti 6 Bulan Hasilkan 200 Juta
+      mentorAds: {
+        name: "Dimas Mahendra",
+        photoUrl: "https://placehold.co/300x300/0F1E2E/C59B47?text=Foto+Mentor+Meta+Ads",
+        proofImageUrl: "https://placehold.co/800x460/0F1E2E/F6EEDB?text=Upload+Screenshot+Bukti+6+Bulan+200+Juta+Di+Sini"
+      },
+
+      // 4. Daftar Notifikasi Sales Popup (Muncul otomatis setiap 5 detik sekali)
+      salesPopupIntervalMs: 5000, // 5000 ms = 5 detik
+      salesNotifications: [
+        { name: "Desi (Fashion Lokal)", pkg: "Paket Business Growth", time: "Baru saja" },
+        { name: "Rian (Kedai Kopi)", pkg: "Paket Basic Finance", time: "1 menit lalu" },
+        { name: "Nadia (Frozen Food)", pkg: "Paket Marketing Support", time: "2 menit lalu" },
+        { name: "Hendra (Usaha Kuliner)", pkg: "Paket Business Growth", time: "Baru saja" },
+        { name: "Ayu (Aksesoris)", pkg: "Paket Basic Finance", time: "3 menit lalu" },
+        { name: "Fajar (Coffee Shop)", pkg: "Paket Business Growth", time: "1 menit lalu" },
+        { name: "Melisa (Catering Rumahan)", pkg: "Paket Marketing Support", time: "Baru saja" }
+      ]
+    };
+
+    // Terapkan konfigurasi gambar & nama mentor dari METRIVA_CONFIG ke halaman
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("name-mentor-finance").textContent = METRIVA_CONFIG.mentorFinance.name;
+      document.getElementById("img-mentor-finance").src = METRIVA_CONFIG.mentorFinance.photoUrl;
+      document.getElementById("img-proof-finance").src = METRIVA_CONFIG.mentorFinance.proofImageUrl;
+
+      document.getElementById("name-mentor-ads").textContent = METRIVA_CONFIG.mentorAds.name;
+      document.getElementById("img-mentor-ads").src = METRIVA_CONFIG.mentorAds.photoUrl;
+      document.getElementById("img-proof-ads").src = METRIVA_CONFIG.mentorAds.proofImageUrl;
+    });
+
+    // Fungsi Klik Tombol WhatsApp (+ memicu Meta Pixel 'Contact' jika Pixel sudah dipasang)
+    function openWhatsApp(customMessage) {
+      if (typeof fbq === "function") {
+        fbq("track", "Contact", { content_name: customMessage });
+      }
+      const encodedMsg = encodeURIComponent(customMessage);
+      const waUrl = `https://wa.me/${METRIVA_CONFIG.whatsappNumber}?text=${encodedMsg}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    }
+
+    // Fungsi Accordion FAQ
+    function toggleFaq(buttonEl) {
+      const item = buttonEl.closest(".faq-item");
+      const answer = item.querySelector(".faq-answer");
+      const icon = item.querySelector(".faq-icon");
+      const isHidden = answer.classList.contains("hidden");
+
+      // Tutup semua FAQ lain agar rapi
+      document.querySelectorAll(".faq-answer").forEach(el => el.classList.add("hidden"));
+      document.querySelectorAll(".faq-icon").forEach(el => {
+        el.textContent = "+";
+        el.classList.remove("rotate-45");
+      });
+
+      if (isHidden) {
+        answer.classList.remove("hidden");
+        icon.textContent = "−";
+      }
+    }
+
+    // Fungsi Lightbox / Perbesar Gambar Bukti
+    function openProofModal(imgId, caption) {
+      const src = document.getElementById(imgId).src;
+      document.getElementById("proof-modal-img").src = src;
+      document.getElementById("proof-modal-caption").textContent = caption;
+      document.getElementById("proof-modal").classList.remove("hidden");
+    }
+    function closeProofModal() {
+      document.getElementById("proof-modal").classList.add("hidden");
+    }
+
+    // =====================================================================
+    // LOGIKA LIVE SALES POPUP (MUNCUL BERULANG TIAP 5 DETIK)
+    // =====================================================================
+    let salesIndex = 0;
+    const salesPopupEl = document.getElementById("sales-popup");
+    const salesPopupTextEl = document.getElementById("sales-popup-text");
+    const salesPopupTimeEl = document.getElementById("sales-popup-time");
+
+    function showNextSalesPopup() {
+      const list = METRIVA_CONFIG.salesNotifications;
+      if (!list || list.length === 0) return;
+
+      const current = list[salesIndex % list.length];
+      salesPopupTextEl.innerHTML = `<strong class="font-extrabold">${current.name}</strong> baru saja membeli <strong class="text-metriva-emerald">${current.pkg}</strong>`;
+      salesPopupTimeEl.textContent = `${current.time} • Terverifikasi`;
+
+      // Tampilkan popup
+      salesPopupEl.classList.remove("opacity-0", "translate-y-6", "pointer-events-none");
+      salesPopupEl.classList.add("opacity-100", "translate-y-0", "pointer-events-auto");
+
+      salesIndex++;
+
+      // Sembunyikan sebentar di detik ke-3.8 sebelum berganti item berikutnya di detik ke-5
+      setTimeout(() => {
+        hideSalesPopup();
+      }, 3800);
+    }
+
+    function hideSalesPopup() {
+      salesPopupEl.classList.add("opacity-0", "translate-y-6", "pointer-events-none");
+      salesPopupEl.classList.remove("opacity-100", "translate-y-0", "pointer-events-auto");
+    }
+
+    // Jalankan pertama kali setelah 2.5 detik, lalu berulang setiap 5 detik
+    setTimeout(() => {
+      showNextSalesPopup();
+      setInterval(showNextSalesPopup, METRIVA_CONFIG.salesPopupIntervalMs);
+    }, 2500);
+
+    // =====================================================================
+    // INISIALISASI LENIS (SMOOTH SCROLL), GSAP + SCROLLTRIGGER, & MOTION
+    // =====================================================================
+    window.addEventListener("load", () => {
+      // 1. Setup Lenis Smooth Scroll
+      if (typeof Lenis !== "undefined") {
+        const lenis = new Lenis({
+          duration: 1.15,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true
+        });
+
+        // Sinkronisasi Lenis dengan GSAP ScrollTrigger
+        if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+          lenis.on("scroll", ScrollTrigger.update);
+          gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+          });
+          gsap.ticker.lagSmoothing(0);
+        } else {
+          function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+          }
+          requestAnimationFrame(raf);
+        }
+
+        // Smooth anchor scroll saat klik menu navigasi
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+          anchor.addEventListener("click", function (e) {
+            const targetId = this.getAttribute("href");
+            if (targetId && targetId !== "#") {
+              const targetEl = document.querySelector(targetId);
+              if (targetEl) {
+                e.preventDefault();
+                lenis.scrollTo(targetEl, { offset: -70 });
+              }
+            }
+          });
+        });
+      }
+
+      // 2. GSAP + ScrollTrigger: Animasi Judul Muncul Per Kata saat di-Scroll
+      if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+        gsap.registerPlugin(ScrollTrigger);
+
+        document.querySelectorAll(".gsap-word-reveal").forEach((heading) => {
+          const rawText = heading.textContent.trim();
+          const words = rawText.split(/\s+/);
+          heading.innerHTML = words
+            .map(word => `<span class="word-wrap"><span class="word-inner">${word}</span></span>`)
+            .join(" ");
+
+          const wordInners = heading.querySelectorAll(".word-inner");
+
+          gsap.fromTo(
+            wordInners,
+            { yPercent: 110, opacity: 0 },
+            {
+              yPercent: 0,
+              opacity: 1,
+              duration: 0.75,
+              ease: "power3.out",
+              stagger: 0.045,
+              scrollTrigger: {
+                trigger: heading,
+                start: "top 88%",
+                once: true
+              }
+            }
+          );
+        });
+      }
+
+      // 3. Motion: Animasi Masuk Card & Hover Interaktif yang Halus
+      if (typeof Motion !== "undefined") {
+        const { animate, inView } = Motion;
+
+        document.querySelectorAll(".motion-card").forEach((card, idx) => {
+          // Set kondisi awal sebelum terlihat
+          card.style.opacity = "0";
+          card.style.transform = "translateY(24px)";
+
+          // Animasi masuk saat kartu masuk layar
+          inView(card, () => {
+            animate(
+              card,
+              { opacity: [0, 1], transform: ["translateY(24px)", "translateY(0px)"] },
+              { duration: 0.6, delay: (idx % 4) * 0.08, easing: [0.22, 1, 0.36, 1] }
+            );
+          }, { amount: 0.15 });
+
+          // Efek hover interaktif menggunakan Motion
+          card.addEventListener("mouseenter", () => {
+            animate(card, { transform: "translateY(-6px)" }, { duration: 0.25, easing: "ease-out" });
+          });
+          card.addEventListener("mouseleave", () => {
+            animate(card, { transform: "translateY(0px)" }, { duration: 0.25, easing: "ease-out" });
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
