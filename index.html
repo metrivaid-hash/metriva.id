@@ -582,11 +582,20 @@
             </div>
           </div>
 
-          <a href="javascript:void(0)" onclick="openWhatsApp('Halo METRIVA, saya ingin memesan *Template One-Time Purchase Rp. 99.000*. Boleh info detailnya?')"
-             class="mt-8 w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-metriva-navy text-metriva-navy hover:text-white border-2 border-metriva-navy font-bold text-sm transition-all cursor-pointer">
-            <span>Pilih Paket One-Time Purchase</span>
-            <span>→</span>
-          </a>
+          <div class="mt-8 flex flex-col gap-2.5">
+            <!-- 1. Tombol Checkout Langsung di Website -->
+            <button type="button" onclick="openCheckoutModal('Paket 01: Akses Template Selamanya', 99000)"
+                    class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-metriva-navy hover:bg-metriva-emerald text-white font-bold text-sm shadow-md transition-all cursor-pointer">
+              <span>Beli Langsung di Website</span>
+              <span>→</span>
+            </button>
+
+            <!-- 2. Tombol Tanya / Pesan via WhatsApp -->
+            <a href="javascript:void(0)" onclick="openWhatsApp('Halo METRIVA, saya ingin memesan *Template One-Time Purchase Rp. 99.000*. Boleh info detailnya?')"
+               class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-white hover:bg-emerald-50 text-metriva-navy border-2 border-metriva-navy font-bold text-xs sm:text-sm transition-all cursor-pointer">
+              <span>Tanya / Pesan via WhatsApp</span>
+            </a>
+          </div>
         </div>
 
         <!-- ================= PAKET 2: MARKETING SUPPORT ================= -->
@@ -1164,7 +1173,7 @@
   </div>
 
   <!-- =====================================================================
-       MODAL LIGHTBOX UNTUK MEMPERBESAR BUKTI GAMBAR (200 JUTA / LAPORAN)
+       MODAL LIGHTBOX UNTUK MEMPERBESAR BUKTI GAMBAR (100 JUTA / LAPORAN)
        ===================================================================== -->
   <div id="proof-modal" onclick="closeProofModal()"
        class="fixed inset-0 z-50 hidden bg-metriva-navy/85 backdrop-blur-xs p-4 sm:p-8 flex items-center justify-center">
@@ -1179,6 +1188,133 @@
       <div class="p-4 bg-slate-900 flex items-center justify-center">
         <img id="proof-modal-img" src="" alt="Perbesar Bukti" class="max-h-[75vh] w-auto object-contain rounded-xl" />
       </div>
+    </div>
+  </div>
+  <!-- =====================================================================
+       MODAL CHECKOUT & INVOICE OTOMATIS (TAHAP 1)
+       ===================================================================== -->
+  <div id="checkout-modal" onclick="closeCheckoutModal()"
+       class="fixed inset-0 z-50 hidden bg-metriva-navy/85 backdrop-blur-xs p-4 flex items-center justify-center overflow-y-auto">
+    <div onclick="event.stopPropagation()" class="relative max-w-lg w-full bg-white text-metriva-navy rounded-3xl overflow-hidden shadow-2xl border border-slate-200 my-auto">
+
+      <!-- Header Modal -->
+      <div class="px-6 py-4 bg-gradient-to-r from-metriva-navy to-[#13293E] text-white flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-metriva-gold">Checkout Resmi METRIVA</span>
+          <h3 id="checkout-pkg-title" class="font-extrabold text-lg">Nama Paket</h3>
+        </div>
+        <button type="button" onclick="closeCheckoutModal()"
+                class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center cursor-pointer">
+          ×
+        </button>
+      </div>
+
+      <!-- STEP A: FORM DATA PEMBELI -->
+      <form id="checkout-form" onsubmit="generateInvoice(event)" class="p-6 space-y-4">
+        <div class="p-3.5 rounded-2xl bg-metriva-ivory border border-slate-200 flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-500">Harga Paket</span>
+          <span id="checkout-pkg-price-display" class="text-lg font-extrabold text-metriva-emerald">Rp 0</span>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-metriva-navy mb-1">Nama Lengkap Anda *</label>
+          <input type="text" id="cust-name" required placeholder="Contoh: Budi Santoso"
+                 class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-metriva-emerald" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-metriva-navy mb-1">Nomor WhatsApp Aktif *</label>
+          <input type="tel" id="cust-wa" required placeholder="Contoh: 081234567890"
+                 class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-metriva-emerald" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-metriva-navy mb-1">Nama Usaha / Jenis Bisnis *</label>
+          <input type="text" id="cust-business" required placeholder="Contoh: Kedai Kopi / Fashion / Kuliner"
+                 class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-metriva-emerald" />
+        </div>
+
+        <button type="submit"
+                class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-metriva-emerald to-metriva-emeraldLight hover:opacity-95 text-white font-extrabold text-sm shadow-lg cursor-pointer transition-all">
+          Buat Tagihan &amp; Lanjut Pembayaran →
+        </button>
+      </form>
+
+      <!-- STEP B: TAMPILAN INVOICE & PILIHAN METODE BAYAR (QRIS, E-WALLET, BANK) -->
+      <div id="checkout-invoice-box" class="hidden p-6 space-y-4">
+        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+          <p class="text-xs font-bold text-metriva-emerald uppercase tracking-wider">Invoice Berhasil Dibuat</p>
+          <p id="inv-number" class="text-base font-extrabold text-metriva-navy mt-0.5">INV-0000</p>
+          <p class="text-xs text-slate-500 mt-2">Total Transfer (termasuk kode unik):</p>
+          <p id="inv-total" class="text-2xl sm:text-3xl font-extrabold text-metriva-emerald mt-1">Rp 0</p>
+          <p class="text-[11px] text-rose-600 font-semibold mt-1">*Mohon transfer sesuai nominal persis hingga 3 digit terakhir</p>
+        </div>
+
+        <!-- Tab Pilihan Metode Pembayaran -->
+        <div>
+          <p class="text-xs font-extrabold text-metriva-navy mb-2">Pilih Metode Pembayaran:</p>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" id="tab-qris" onclick="switchPaymentTab('qris')"
+                    class="py-2 px-2 rounded-xl text-xs font-extrabold bg-metriva-navy text-white cursor-pointer transition-all">
+              QRIS
+            </button>
+            <button type="button" id="tab-ewallet" onclick="switchPaymentTab('ewallet')"
+                    class="py-2 px-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition-all">
+              OVO / DANA
+            </button>
+            <button type="button" id="tab-bank" onclick="switchPaymentTab('bank')"
+                    class="py-2 px-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition-all">
+              Semua Bank
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel 1: QRIS -->
+        <div id="panel-qris" class="p-4 rounded-2xl bg-metriva-ivory border border-slate-200 text-center space-y-2">
+          <p class="text-xs font-bold text-metriva-navy">Scan QRIS Pakai OVO, DANA, GoPay, atau Mobile Banking:</p>
+          <img id="inv-qris-img"
+               src="https://placehold.co/260x260/FFFFFF/030817?text=Upload+QRIS+Kamu"
+               onerror="this.src='https://placehold.co/260x260/FFFFFF/030817?text=QRIS+METRIVA'"
+               alt="Kode QRIS Pembayaran"
+               class="w-44 h-44 mx-auto object-contain rounded-xl border border-slate-200 bg-white p-2" />
+          <p class="text-[11px] text-slate-600">Masukkan nominal persis sesuai <strong>Total Transfer</strong> di atas.</p>
+        </div>
+
+        <!-- Panel 2: E-Wallet (OVO & DANA) -->
+        <div id="panel-ewallet" class="hidden p-4 rounded-2xl bg-metriva-ivory border border-slate-200 space-y-2 text-xs sm:text-sm">
+          <p class="font-bold text-metriva-navy">Transfer E-Wallet ke:</p>
+          <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+            <p class="text-[11px] font-bold text-purple-700">DANA</p>
+            <p id="inv-dana-info" class="font-extrabold text-metriva-navy">0838-4034-8250 a.n. Dito Zanuar</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+            <p class="text-[11px] font-bold text-indigo-700">OVO</p>
+            <p id="inv-ovo-info" class="font-extrabold text-metriva-navy">0838-4034-8250 a.n. Dito Zanuar</p>
+          </div>
+        </div>
+
+        <!-- Panel 3: Transfer Semua Bank -->
+        <div id="panel-bank" class="hidden p-4 rounded-2xl bg-metriva-ivory border border-slate-200 space-y-2 text-xs sm:text-sm">
+          <p class="font-bold text-metriva-navy">Transfer Rekening Bank ke:</p>
+          <div id="inv-bank-info" class="p-3 rounded-xl bg-white border border-slate-200 space-y-1 font-semibold text-slate-700">
+            <p><strong>BRI:</strong> 366801002090501 a.n. Dito Zanuar</p>
+            <p><strong>Seabank:</strong> 901805258795 a.n. Dito Zanuar</p>
+            <p class="text-[11px] text-slate-500 pt-1">*Bisa transfer dari BRI, SeaBank, dll. lewat transfer antarbank/BI-FAST.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2.5 pt-1">
+          <button type="button" onclick="confirmPaymentViaWA()"
+                  class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md cursor-pointer transition-all">
+            ✓ Saya Sudah Bayar — Konfirmasi via WhatsApp
+          </button>
+          <button type="button" onclick="resetCheckoutForm()"
+                  class="w-full py-2 text-xs font-bold text-slate-500 hover:text-metriva-navy cursor-pointer">
+            ← Ubah Data Pemesan
+          </button>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -1369,7 +1505,99 @@
     }
 
     document.addEventListener("DOMContentLoaded", renderAdsSlider);
+// =====================================================================
+    // LOGIKA CHECKOUT & GENERATOR INVOICE OTOMATIS (TAHAP 1)
+    // =====================================================================
+    let currentOrder = {};
 
+    function formatRupiah(angka) {
+      return "Rp " + angka.toLocaleString("id-ID");
+    }
+
+    function openCheckoutModal(packageName, basePrice) {
+      currentOrder = {
+        packageName: packageName,
+        basePrice: basePrice
+      };
+
+      document.getElementById("checkout-pkg-title").textContent = packageName;
+      document.getElementById("checkout-pkg-price-display").textContent = formatRupiah(basePrice);
+
+      switchPaymentTab("bank");
+      document.getElementById("checkout-form").classList.remove("hidden");
+      document.getElementById("checkout-invoice-box").classList.add("hidden");
+      document.getElementById("checkout-modal").classList.remove("hidden");
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById("checkout-modal").classList.add("hidden");
+    }
+    function switchPaymentTab(method) {
+      const tabs = ["qris", "ewallet", "bank"];
+      tabs.forEach((t) => {
+        const btn = document.getElementById("tab-" + t);
+        const panel = document.getElementById("panel-" + t);
+        if (t === method) {
+          btn.className = "py-2 px-2 rounded-xl text-xs font-extrabold bg-metriva-navy text-white cursor-pointer transition-all";
+          panel.classList.remove("hidden");
+        } else {
+          btn.className = "py-2 px-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition-all";
+          panel.classList.add("hidden");
+        }
+      });
+    }
+
+    function resetCheckoutForm() {
+      document.getElementById("checkout-form").classList.remove("hidden");
+      document.getElementById("checkout-invoice-box").classList.add("hidden");
+    }
+
+    function generateInvoice(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("cust-name").value.trim();
+      const wa = document.getElementById("cust-wa").value.trim();
+      const business = document.getElementById("cust-business").value.trim();
+
+      const uniqueCode = Math.floor(101 + Math.random() * 799);
+      const totalAmount = currentOrder.basePrice + uniqueCode;
+      const invoiceId = "INV-" + Date.now().toString().slice(-6);
+
+      currentOrder = {
+        ...currentOrder,
+        invoiceId,
+        name,
+        wa,
+        business,
+        uniqueCode,
+        totalAmount
+      };
+
+      document.getElementById("inv-number").textContent = invoiceId;
+      document.getElementById("inv-total").textContent = formatRupiah(totalAmount);
+
+      document.getElementById("checkout-form").classList.add("hidden");
+      document.getElementById("checkout-invoice-box").classList.remove("hidden");
+
+      if (typeof fbq === "function") {
+        fbq("track", "InitiateCheckout", {
+          content_name: currentOrder.packageName,
+          value: totalAmount,
+          currency: "IDR"
+        });
+      }
+    }
+
+    function confirmPaymentViaWA() {
+      const msg = `Halo Admin METRIVA, saya sudah melakukan pembayaran untuk pesanan berikut:\n\n` +
+                  `• No. Invoice: *${currentOrder.invoiceId}*\n` +
+                  `• Paket: *${currentOrder.packageName}*\n` +
+                  `• Nama: ${currentOrder.name}\n` +
+                  `• Usaha: ${currentOrder.business}\n` +
+                  `• Total Transfer: *${formatRupiah(currentOrder.totalAmount)}*\n\n` +
+                  `Berikut saya lampirkan bukti transfernya. Mohon diproses ya!`;
+      openWhatsApp(msg);
+    }
     // Fungsi Klik Tombol WhatsApp (+ memicu Meta Pixel 'Contact' jika Pixel sudah dipasang)
     function openWhatsApp(customMessage) {
       if (typeof fbq === "function") {
