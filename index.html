@@ -368,12 +368,12 @@
         <div class="motion-card bg-white rounded-3xl border border-slate-200/80 shadow-luxury overflow-hidden flex flex-col">
           <div class="p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6 border-b border-slate-100">
             <!-- UPLOAD / GANTI FOTO MENTOR 1 DI SINI -->
-            <div class="relative shrink-0">
+            <div class="relative shrink-0 select-none">
               <img id="img-mentor-finance"
-                   src="https://placehold.co/300x300/0B5D4B/FFFFFF?text=Foto+Mentor+Finance"
-                   onerror="this.src='https://placehold.co/300x300/0B5D4B/FFFFFF?text=Mentor+Finance'"
+                   src="mentor-finance.jpg"
                    alt="Mentor Financial Management METRIVA"
-                   class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl object-cover border-4 border-metriva-emeraldSoft shadow-md" />
+                   draggable="false"
+                   class="aspect-square w-28 sm:w-32 rounded-2xl object-cover object-top border-4 border-metriva-emeraldSoft shadow-md pointer-events-none" />
               <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-metriva-emerald text-white shadow-xs">
                 Finance Lead
               </span>
@@ -451,12 +451,12 @@
         <div class="motion-card bg-white rounded-3xl border border-slate-200/80 shadow-luxury overflow-hidden flex flex-col">
           <div class="p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6 border-b border-slate-100">
             <!-- UPLOAD / GANTI FOTO MENTOR 2 DI SINI -->
-            <div class="relative shrink-0">
+            <div class="relative shrink-0 select-none">
               <img id="img-mentor-ads"
-                   src="https://placehold.co/300x300/0F1E2E/C59B47?text=Foto+Mentor+Meta+Ads"
-                   onerror="this.src='https://placehold.co/300x300/0F1E2E/C59B47?text=Mentor+Meta+Ads'"
+                   src="mentor-ads.jpg"
                    alt="Mentor Meta Ads dan Marketing METRIVA"
-                   class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl object-cover border-4 border-metriva-goldLight shadow-md" />
+                   draggable="false"
+                   class="aspect-square w-28 sm:w-32 rounded-2xl object-cover object-top border-4 border-metriva-goldLight shadow-md pointer-events-none" />
               <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-metriva-gold text-metriva-navy shadow-xs">
                 Meta Ads Lead
               </span>
@@ -1356,7 +1356,7 @@
         <div class="flex flex-col gap-2.5 pt-1">
           <button type="button" onclick="confirmPaymentViaWA()"
                   class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md cursor-pointer transition-all">
-            ✓ Saya Sudah Bayar — Konfirmasi via WhatsApp
+            ✓ Saya Sudah Bayar — Kirim Bukti TF via WhatsApp
           </button>
           <button type="button" onclick="resetCheckoutForm()"
                   class="w-full py-2 text-xs font-bold text-slate-500 hover:text-metriva-navy cursor-pointer">
@@ -1380,36 +1380,36 @@
 
       // 2. Pengaturan Mentor 1 (Finance) & 9 Foto Bukti Laporan Keuangan
       mentorFinance: {
-        name: "Selvia Aprillia",
-        photoUrl: "https://placehold.co/300x300/0B5D4B/FFFFFF?text=Foto+Mentor+Finance",
-        proofImages: [
-          "bukti-finance-1.jpg",
-          "bukti-finance-2.jpg",
-          "bukti-finance-3.jpg",
-          "bukti-finance-4.jpg",
-          "bukti-finance-5.jpg",
-          "bukti-finance-6.jpg",
-          "bukti-finance-7.jpg",
-          "bukti-finance-8.jpg",
-          "bukti-finance-9.jpg"
-        ]
-      },
+  name: "Selvia Aprillia",
+  photoUrl: "mentor-finance.jpg",
+  proofImages: [
+    "bukti-finance-1.jpg",
+    "bukti-finance-2.jpg",
+    "bukti-finance-3.jpg",
+    "bukti-finance-4.jpg",
+    "bukti-finance-5.jpg",
+    "bukti-finance-6.jpg",
+    "bukti-finance-7.jpg",
+    "bukti-finance-8.jpg",
+    "bukti-finance-9.jpg"
+  ]
+},
 
       // 3. Pengaturan Mentor 2 (Meta Ads) & 8 Foto Bukti 8 Bulan Hasilkan 100 Juta
       mentorAds: {
-        name: "Dito Zanuar",
-        photoUrl: "https://placehold.co/300x300/0F1E2E/C59B47?text=Foto+Mentor+Meta+Ads",
-        proofImages: [
-          "bukti-ads-1.jpg",
-          "bukti-ads-2.jpg",
-          "bukti-ads-3.jpg",
-          "bukti-ads-4.jpg",
-          "bukti-ads-5.jpg",
-          "bukti-ads-6.jpg",
-          "bukti-ads-7.jpg",
-          "bukti-ads-8.jpg"
-        ]
-      },
+  name: "Dito Zanuar",
+  photoUrl: "mentor-ads.jpg",
+  proofImages: [
+    "bukti-ads-1.jpg",
+    "bukti-ads-2.jpg",
+    "bukti-ads-3.jpg",
+    "bukti-ads-4.jpg",
+    "bukti-ads-5.jpg",
+    "bukti-ads-6.jpg",
+    "bukti-ads-7.jpg",
+    "bukti-ads-8.jpg"
+  ]
+},
       // Pengaturan Slider Fitur & Kegunaan Bonus Aplikasi Kasir
       bonusKasir: {
         slides: [
