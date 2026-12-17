@@ -407,18 +407,37 @@
                 </span>
               </div>
 
-              <!-- SLOT GAMBAR BUKTI 1 (Klik untuk memperbesar) -->
-              <div onclick="openProofModal('img-proof-finance', 'Bukti Laporan Keuangan, Perhitungan HPP & Efisiensi Laba Bersih Klien')"
-                   class="group relative rounded-2xl overflow-hidden border border-slate-200 bg-white cursor-zoom-in shadow-xs">
-                <img id="img-proof-finance"
-                     src="https://placehold.co/800x460/FAF9F6/0F1E2E?text=Upload+Screenshot+Laporan+Laba+Rugi+%26+HPP+Di+Sini"
-                     onerror="this.src='https://placehold.co/800x460/FAF9F6/0F1E2E?text=Bukti+Laporan+Keuangan'"
-                     alt="Bukti Laporan Keuangan dan Laba Rugi Klien METRIVA"
-                     class="w-full h-52 sm:h-56 object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div class="absolute inset-0 bg-metriva-navy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                  <span class="px-4 py-2 rounded-full bg-white text-metriva-navy text-xs font-bold shadow-md">
-                    🔍 Klik untuk Perbesar Bukti
+              <!-- SLOT SLIDER 9 GAMBAR BUKTI FINANCE (Anti-Crop / Rasio Bebas) -->
+              <div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 shadow-xs group">
+                <div onclick="openProofGallery('finance')"
+                     class="cursor-zoom-in relative flex items-center justify-center h-56 sm:h-64 bg-slate-900">
+                  <img id="img-proof-finance"
+                       src="bukti-finance-1.jpg"
+                       onerror="this.src='https://placehold.co/800x460/0F1E2E/A78BFA?text=Bukti+Finance+1'"
+                       alt="Bukti Laporan Keuangan dan Laba Rugi Klien METRIVA"
+                       class="max-h-full max-w-full w-auto h-auto object-contain transition-all duration-300" />
+
+                  <span id="finance-slide-counter"
+                        class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-metriva-navy/85 text-white text-[11px] font-bold backdrop-blur-xs border border-white/15">
+                    1 / 9
                   </span>
+
+                  <div class="absolute bottom-2 left-3 px-2.5 py-1 rounded-full bg-white/95 text-metriva-navy text-[10px] font-bold shadow-sm">
+                    🔍 Klik untuk perbesar &amp; geser
+                  </div>
+                </div>
+
+                <button type="button" onclick="prevFinanceSlide(event)" aria-label="Bukti finance sebelumnya"
+                        class="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-metriva-navy font-extrabold shadow-md flex items-center justify-center cursor-pointer transition-transform active:scale-95">
+                  ‹
+                </button>
+
+                <button type="button" onclick="nextFinanceSlide(event)" aria-label="Bukti finance berikutnya"
+                        class="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-metriva-navy font-extrabold shadow-md flex items-center justify-center cursor-pointer transition-transform active:scale-95">
+                  ›
+                </button>
+
+                <div id="finance-slide-dots" class="flex items-center justify-center gap-1.5 py-2.5 bg-white border-t border-slate-100">
                 </div>
               </div>
             </div>
@@ -1194,9 +1213,12 @@
   <!-- =====================================================================
        MODAL LIGHTBOX UNTUK MEMPERBESAR BUKTI GAMBAR (100 JUTA / LAPORAN)
        ===================================================================== -->
+  <!-- =====================================================================
+       MODAL LIGHTBOX INTERAKTIF (BISA GESER KIRI/KANAN)
+       ===================================================================== -->
   <div id="proof-modal" onclick="closeProofModal()"
-       class="fixed inset-0 z-50 hidden bg-metriva-navy/85 backdrop-blur-xs p-4 sm:p-8 flex items-center justify-center">
-    <div onclick="event.stopPropagation()" class="relative max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl">
+       class="fixed inset-0 z-50 hidden bg-metriva-navy/90 backdrop-blur-sm p-4 sm:p-8 flex items-center justify-center">
+    <div onclick="event.stopPropagation()" class="relative max-w-5xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl">
       <div class="px-6 py-4 bg-metriva-ivory border-b border-slate-200 flex items-center justify-between">
         <p id="proof-modal-caption" class="font-bold text-sm sm:text-base text-metriva-navy">Bukti Hasil Klien</p>
         <button type="button" onclick="closeProofModal()"
@@ -1204,8 +1226,17 @@
           ×
         </button>
       </div>
-      <div class="p-4 bg-slate-900 flex items-center justify-center">
-        <img id="proof-modal-img" src="" alt="Perbesar Bukti" class="max-h-[75vh] w-auto object-contain rounded-xl" />
+      <div class="relative p-4 sm:p-6 bg-slate-950 flex items-center justify-center min-h-[50vh] max-h-[78vh]">
+        <img id="proof-modal-img" src="" alt="Perbesar Bukti" class="max-h-[70vh] max-w-full w-auto h-auto object-contain rounded-lg" />
+
+        <button type="button" id="modal-prev-btn" onclick="prevModalSlide()"
+                class="hidden absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-metriva-navy text-xl font-extrabold shadow-lg flex items-center justify-center cursor-pointer">
+          ‹
+        </button>
+        <button type="button" id="modal-next-btn" onclick="nextModalSlide()"
+                class="hidden absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-metriva-navy text-xl font-extrabold shadow-lg flex items-center justify-center cursor-pointer">
+          ›
+        </button>
       </div>
     </div>
   </div>
@@ -1347,11 +1378,21 @@
       // 1. Ganti dengan Nomor WhatsApp Admin Anda (gunakan format 628..., tanpa tanda + atau spasi)
       whatsappNumber: "62882005666110",
 
-      // 2. Pengaturan Mentor 1 (Finance) & Foto Bukti Laporan Keuangan
+      // 2. Pengaturan Mentor 1 (Finance) & 9 Foto Bukti Laporan Keuangan
       mentorFinance: {
         name: "Selvia Aprillia",
         photoUrl: "https://placehold.co/300x300/0B5D4B/FFFFFF?text=Foto+Mentor+Finance",
-        proofImageUrl: "https://placehold.co/800x460/FAF9F6/0F1E2E?text=Upload+Screenshot+Laporan+Laba+Rugi+%26+HPP+Di+Sini"
+        proofImages: [
+          "bukti-finance-1.jpg",
+          "bukti-finance-2.jpg",
+          "bukti-finance-3.jpg",
+          "bukti-finance-4.jpg",
+          "bukti-finance-5.jpg",
+          "bukti-finance-6.jpg",
+          "bukti-finance-7.jpg",
+          "bukti-finance-8.jpg",
+          "bukti-finance-9.jpg"
+        ]
       },
 
       // 3. Pengaturan Mentor 2 (Meta Ads) & 8 Foto Bukti 8 Bulan Hasilkan 100 Juta
@@ -1412,7 +1453,6 @@
     document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("name-mentor-finance").textContent = METRIVA_CONFIG.mentorFinance.name;
       document.getElementById("img-mentor-finance").src = METRIVA_CONFIG.mentorFinance.photoUrl;
-      document.getElementById("img-proof-finance").src = METRIVA_CONFIG.mentorFinance.proofImageUrl;
 
       document.getElementById("name-mentor-ads").textContent = METRIVA_CONFIG.mentorAds.name;
       document.getElementById("img-mentor-ads").src = METRIVA_CONFIG.mentorAds.photoUrl;
@@ -1647,14 +1687,116 @@
       }
     }
 
-    // Fungsi Lightbox / Perbesar Gambar Bukti
+    // =====================================================================
+    // LOGIKA SLIDER 9 GAMBAR BUKTI MENTOR 01 (FINANCE)
+    // =====================================================================
+    let financeSlideIndex = 0;
+
+    function renderFinanceSlider() {
+      const images = METRIVA_CONFIG.mentorFinance.proofImages;
+      if (!images || images.length === 0) return;
+
+      const imgEl = document.getElementById("img-proof-finance");
+      const counterEl = document.getElementById("finance-slide-counter");
+      const dotsContainer = document.getElementById("finance-slide-dots");
+
+      if (!imgEl) return;
+
+      imgEl.src = images[financeSlideIndex];
+      counterEl.textContent = `${financeSlideIndex + 1} / ${images.length}`;
+
+      dotsContainer.innerHTML = images
+        .map((_, idx) => `
+          <button type="button" onclick="goToFinanceSlide(${idx})" aria-label="Bukti Finance ${idx + 1}"
+                  class="h-2 rounded-full transition-all cursor-pointer ${
+                    idx === financeSlideIndex ? "w-5 bg-metriva-emerald" : "w-2 bg-slate-300 hover:bg-slate-400"
+                  }"></button>
+        `)
+        .join("");
+    }
+
+    function nextFinanceSlide(e) {
+      if (e) e.stopPropagation();
+      const total = METRIVA_CONFIG.mentorFinance.proofImages.length;
+      financeSlideIndex = (financeSlideIndex + 1) % total;
+      renderFinanceSlider();
+    }
+
+    function prevFinanceSlide(e) {
+      if (e) e.stopPropagation();
+      const total = METRIVA_CONFIG.mentorFinance.proofImages.length;
+      financeSlideIndex = (financeSlideIndex - 1 + total) % total;
+      renderFinanceSlider();
+    }
+
+    function goToFinanceSlide(index) {
+      financeSlideIndex = index;
+      renderFinanceSlider();
+    }
+
+    document.addEventListener("DOMContentLoaded", renderFinanceSlider);
+
+    // =====================================================================
+    // LOGIKA LIGHTBOX GALERI (BISA GESER DI MODE PERBESAR)
+    // =====================================================================
+    let activeGallery = null;
+
+    function openProofGallery(type) {
+      activeGallery = type;
+      const modal = document.getElementById("proof-modal");
+      document.getElementById("modal-prev-btn").classList.remove("hidden");
+      document.getElementById("modal-next-btn").classList.remove("hidden");
+      updateModalGalleryView();
+      modal.classList.remove("hidden");
+    }
+
+    function updateModalGalleryView() {
+      const imgEl = document.getElementById("proof-modal-img");
+      const capEl = document.getElementById("proof-modal-caption");
+
+      if (activeGallery === "finance") {
+        const list = METRIVA_CONFIG.mentorFinance.proofImages;
+        imgEl.src = list[financeSlideIndex];
+        capEl.textContent = `Bukti Laporan Keuangan & Audit HPP (${financeSlideIndex + 1} / ${list.length})`;
+      } else if (activeGallery === "ads") {
+        const list = METRIVA_CONFIG.mentorAds.proofImages;
+        imgEl.src = list[adsSlideIndex];
+        capEl.textContent = `Bukti Dashboard Meta Ads — 8 Bulan 100 Juta (${adsSlideIndex + 1} / ${list.length})`;
+      }
+    }
+
+    function nextModalSlide() {
+      if (activeGallery === "finance") {
+        nextFinanceSlide();
+        updateModalGalleryView();
+      } else if (activeGallery === "ads") {
+        nextAdsSlide();
+        updateModalGalleryView();
+      }
+    }
+
+    function prevModalSlide() {
+      if (activeGallery === "finance") {
+        prevFinanceSlide();
+        updateModalGalleryView();
+      } else if (activeGallery === "ads") {
+        prevAdsSlide();
+        updateModalGalleryView();
+      }
+    }
+
     function openProofModal(imgId, caption) {
+      activeGallery = null;
+      document.getElementById("modal-prev-btn").classList.add("hidden");
+      document.getElementById("modal-next-btn").classList.add("hidden");
       const src = document.getElementById(imgId).src;
       document.getElementById("proof-modal-img").src = src;
       document.getElementById("proof-modal-caption").textContent = caption;
       document.getElementById("proof-modal").classList.remove("hidden");
     }
+
     function closeProofModal() {
+      activeGallery = null;
       document.getElementById("proof-modal").classList.add("hidden");
     }
 
